@@ -14,8 +14,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.10.2
-      - run: gradle build --no-daemon
+      - name: Build
+        run: |
+          SETTINGS=$(find . -name settings.gradle.kts | head -n1)
+          if [ -z "$SETTINGS" ]; then
+            echo "No settings.gradle.kts found. Files present:"
+            ls -R
+            exit 1
+          fi
+          DIR=$(dirname "$SETTINGS")
+          echo "Building in $DIR"
+          cd "$DIR"
+          gradle build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: NetherKing
-          path: build/libs/NetherKing-1.0.0.jar
+          path: "**/build/libs/NetherKing-1.0.0.jar"
