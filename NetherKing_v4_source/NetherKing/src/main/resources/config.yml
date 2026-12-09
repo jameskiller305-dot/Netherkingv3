@@ -1,0 +1,124 @@
+build:
+  budget-ms-per-tick: 8
+  confirm-required: true
+  seed: 0
+  save-world-on-complete: true
+  vault-chest-levels: 2
+
+# Plays on EVERY arrival in a Nether world (portal, command, teleport, respawn). No cooldown; a run in
+# progress is never started twice. Works for Java and Bedrock (Geyser) players.
+cinematic:
+  enabled: true
+  duration-ticks: 230
+  resistance: true
+  camera: true                       # gently pans the view up toward the King's eyes
+  voice-sound: "netherking:king_voice"   # sound event from the resource pack; "" = only the built-in rumble
+  voice-volume: 1.0
+  voice-start-tick: 70               # tick at which the voice (and the first line of text) starts
+
+shard:
+  cooldown-minutes: 30
+  disabled-worlds: []
+
+wrath:
+  charge-seconds: 20
+  king-distance: 38.0     # how far behind the caster the Nether God claws out of the ground
+  king-scale: 0.8         # 1.0 = about 84 blocks tall with hands raised; shrinks automatically near the build limit
+  view-radius: 192        # players within this many blocks of the god / orb / impact see the fake-block visuals
+  beam-range: 160
+  beam-thickness: 7.0
+  beam-hit-radius: 6.0
+  shake: true
+  shake-radius: 80
+  fx-budget-per-tick: 2800   # max fake-block changes sent per tick; lower it on busy servers
+  effect-radius: 50
+  damage: 20.0
+  armor-durability-percent: 40
+  allow-armor-break: false
+  effects:
+    WITHER: { seconds: 10, amplifier: 1 }
+    BLINDNESS: { seconds: 6, amplifier: 0 }
+    SLOWNESS: { seconds: 10, amplifier: 2 }
+    WEAKNESS: { seconds: 15, amplifier: 1 }
+  fire-seconds: 6
+  atmosphere-seconds: 120
+
+corruption:
+  enabled: true
+  diameter: 100
+  wave-seconds: 5         # the corruption wave crosses the whole area this fast (was spread-seconds: 20)
+  spread-seconds: 20      # legacy key, no longer used
+  respect-protection: true
+  replace-natural:
+    - GRASS_BLOCK
+    - DIRT
+    - COARSE_DIRT
+    - ROOTED_DIRT
+    - PODZOL
+    - MYCELIUM
+    - DIRT_PATH
+    - SAND
+    - RED_SAND
+    - GRAVEL
+    - CLAY
+    - STONE
+    - ANDESITE
+    - DIORITE
+    - GRANITE
+    - SANDSTONE
+    - RED_SANDSTONE
+    - TERRACOTTA
+    - SNOW_BLOCK
+    - MUD
+    - MOSS_BLOCK
+    - NETHERRACK
+    - DEEPSLATE
+    - TUFF
+  protected-materials:
+    - BEDROCK
+    - BARRIER
+    - SPAWNER
+    - END_PORTAL_FRAME
+    - END_PORTAL
+    - NETHER_PORTAL
+    - REINFORCED_DEEPSLATE
+    - COMMAND_BLOCK
+    - CHAIN_COMMAND_BLOCK
+    - REPEATING_COMMAND_BLOCK
+    - STRUCTURE_BLOCK
+    - JIGSAW
+    - CHEST
+    - TRAPPED_CHEST
+    - BARREL
+    - ENDER_CHEST
+    - BEACON
+
+mountains:
+  enabled: true
+  count: 11               # summits spaced round the corrupted area
+  ring-factor: 0.92       # ring radius as a fraction of the corruption radius
+  height-min: 30
+  height-max: 62
+  base-radius-min: 11
+  base-radius-max: 19
+  rise-seconds: 14        # how long the whole range takes to heave itself up
+  budget-ms-per-tick: 14  # time the server may spend placing mountain blocks each tick
+  smoke-seconds: 70
+
+meteors:
+  enabled: true
+  duration-seconds: 25
+  per-second: 2.2         # meteor frequency
+  max-concurrent: 7       # meteors in the air at once (client-side blocks; keeps packet load bounded)
+  max-impacts-per-tick: 2 # overlapping blasts are staggered across ticks
+  size-max: 4.5           # largest meteor radius in blocks
+  fall-height: 130
+  impact-radius-factor: 0.92
+  render-step-ticks: 2
+  max-scorch-marks: 90
+  # Damage benchmark: a TNT minecart set off by a fully drawn flaming arrow. Vanilla:
+  # power = 4.0 + random * 1.5 * min(arrowSpeed, 5) with arrowSpeed 3.0  ->  4.0 .. 8.5
+  power-min: 4.0
+  power-max: 8.5
+  damage-multiplier: 1.0
+  radius-multiplier: 1.0

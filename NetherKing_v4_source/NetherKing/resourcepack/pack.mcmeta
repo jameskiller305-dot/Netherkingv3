@@ -1,0 +1,10 @@
+{
+  "pack": {
+    "pack_format": 75,
+    "description": "Nether King - Shard of the Fallen Nether God + the King's voice",
+    "supported_formats": {
+      "min_inclusive": 46,
+      "max_inclusive": 99
+    }
+  }
+}

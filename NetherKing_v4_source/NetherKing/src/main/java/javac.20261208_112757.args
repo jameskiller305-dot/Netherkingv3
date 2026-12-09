@@ -1,0 +1,6 @@
+-proc:none
+-XDshould-stop.at=PARSE
+-XDshould-stop.ifError=PARSE
+-d
+/tmp/o2
+@/tmp/srcs.txt

@@ -1,0 +1,13 @@
+{
+  "king_voice": {
+    "category": "voice",
+    "subtitle": "netherking.king_voice",
+    "sounds": [
+      {
+        "name": "netherking:king_voice",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  }
+}

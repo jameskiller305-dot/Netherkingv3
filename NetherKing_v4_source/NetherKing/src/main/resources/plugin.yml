@@ -1,0 +1,23 @@
+name: NetherKing
+version: 1.0.0
+main: dev.netherking.NetherKingPlugin
+api-version: '1.21'
+description: Nether King kingdom, vault, cinematic entry and the Shard of the Fallen Nether God
+commands:
+  build:
+    description: Build Nether King structures
+    usage: /build <netherkingcastle|netherkingvault|confirm|cancel|status>
+    permission: netherking.build
+  netherking:
+    description: Nether King administration
+    usage: /netherking <give|cinematic|cooldown|door|reload>
+    permission: netherking.admin
+permissions:
+  netherking.build:
+    default: op
+  netherking.admin:
+    default: op
+  netherking.shard.use:
+    default: true
+  netherking.door.use:
+    default: true

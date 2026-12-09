@@ -1,0 +1,18 @@
+{
+  "format_version": 2,
+  "items": {
+    "minecraft:echo_shard": [
+      {
+        "type": "definition",
+        "model": "netherking:fallen_shard",
+        "bedrock_identifier": "netherking:fallen_shard",
+        "display_name": "Shard of the Fallen Nether God",
+        "bedrock_options": {
+          "icon": "fallen_shard",
+          "allow_offhand": true,
+          "display_handheld": false
+        }
+      }
+    ]
+  }
+}
